@@ -16,9 +16,8 @@ class HrExpense(models.Model):
         if self.factura_id:
             if not self.product_has_cost:
                 self.tax_ids = [Command.clear()]
-                self.currency_id = self.factura_id.currency_id
                 self.total_amount_currency = self.factura_id.amount_total
-                self.currency_rate = 1 / max([l.currency_rate for l in self.factura_id.invoice_line_ids])
+                self.currency_id = self.factura_id.currency_id
             else:
                 self.factura_id = False
                 return {

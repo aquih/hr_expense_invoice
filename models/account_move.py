@@ -1,6 +1,6 @@
 # -*- encoding: utf-8 -*-
 
-from odoo import models, fields, api, _
+from odoo import api, fields, Command, models, _
 from odoo.exceptions import UserError, ValidationError
 
 import logging
@@ -29,11 +29,13 @@ class AccountMove(models.Model):
                     'date': f.invoice_date,
                     'employee_id': empleado_id,
                     'factura_id': f.id,
+                    'currency_id': f.currency_id.id,
+                    'total_amount_currency': f.amount_total,
+                    'tax_ids': [Command.clear()],
                     'product_id': productos[0].id,
-                };
+                }
                 
-                exp = Expense.create(values);
-                exp._onchange_factura_id()
+                exp = Expense.create(values)
                 resultado |= exp
 
         return resultado
